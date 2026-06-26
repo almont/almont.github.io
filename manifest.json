@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Andre Castro",
+  "name": "Andre Castro | Engineering Leader",
+  "description": "Engineering leadership, scalable software platforms, and high-performing teams aligned with business outcomes.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -8,18 +9,13 @@
       "type": "image/x-icon"
     },
     {
-      "src": "logo192.png",
+      "src": "profile-icon.png",
       "type": "image/png",
       "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#1e3a8a",
+  "background_color": "#f4f5f7"
 }
