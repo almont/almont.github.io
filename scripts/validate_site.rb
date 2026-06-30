@@ -19,6 +19,18 @@ def assert(condition, message)
 end
 
 html = read("index.html")
+readme = File.exist?(File.join(ROOT, "README.md")) ? read("README.md") : ""
+expected_summary = [
+  "I’m an engineering leader with 20+ years in software and 10+ years leading teams, projects, and building scalable platforms.",
+  "I combine strong people leadership and project execution with sharp technical judgment across architecture, reliability, scalability.",
+  "My focus is creating clarity, ownership, and sustainable delivery rhythms so teams can grow, execute with confidence, and build systems aligned with real business outcomes."
+]
+expected_focus_items = {
+  "Lead teams with clarity" => "Grow people, ownership, and execution discipline across cross-functional teams.",
+  "Deliver complex platforms" => "Lead scalable systems across fintech, energy, e-commerce, IoT, CRM, and digital products.",
+  "Scale engineering quality" => "Strengthen architecture, reliability, DevEx, documentation, and sustainable delivery practices."
+}
+expected_meta_description = "Engineering leader with 20+ years in software, 10+ years leading teams, and deep focus on scalable platforms, reliability, and business outcomes."
 
 assert(size("index.html") < 50_000, "index.html should stay lightweight")
 assert(html.include?("#1e3a8a"), "professional dark blue accent should be used")
@@ -49,6 +61,14 @@ assert(html.include?('<section class="focus" aria-labelledby="focus-title">'), "
 assert(html.include?('<h2 id="focus-title" class="sr-only">What I do</h2>'), "focus section should have a heading")
 assert(html.scan(/<article class="focus-item">/).size == 3, "focus cards should remain articles")
 assert(html.scan(/<h3>/).size == 3, "each focus article should have a heading")
+expected_summary.each do |summary_text|
+  assert(html.include?(summary_text), "approved profile summary should include: #{summary_text}")
+end
+expected_focus_items.each do |heading, body|
+  assert(html.include?("<h3>#{heading}</h3>"), "focus cards should include heading: #{heading}")
+  assert(html.include?("<p>#{body}</p>"), "focus cards should include body: #{body}")
+end
+assert(html.include?(expected_meta_description), "meta descriptions should use the approved profile positioning")
 ["Based in Brazil, working with global teams.", "Let’s connect", "View GitHub", "Selected impact", "opens in a new tab"].each do |removed_text|
   assert(!html.include?(removed_text), "#{removed_text} should not be rendered")
 end
@@ -69,8 +89,12 @@ assert(size("profile-icon.png") < 80_000, "profile-icon.png should be under 80 K
 
 manifest = JSON.parse(read("manifest.json"))
 manifest_icons = manifest.fetch("icons").map { |icon| icon.fetch("src") }
+assert(manifest.fetch("description") == expected_meta_description, "manifest description should use the approved profile positioning")
 assert(manifest_icons.include?("profile-icon.png"), "manifest should use optimized profile icon")
 assert(!manifest_icons.include?("profile.png"), "manifest should not use the large source profile image")
+assert(readme.include?("ruby scripts/validate_site.rb"), "README should document the validation command")
+assert(readme.include?("ruby -run -e httpd . -p 8000"), "README should document the local preview command")
+assert(readme.include?("http://localhost:8000"), "README should document the local preview URL")
 REXML::Document.new(read("sitemap.xml"))
 
 puts "site validation ok"
