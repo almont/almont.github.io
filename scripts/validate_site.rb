@@ -79,6 +79,10 @@ assert(html.include?("outline: 3px solid"), "focus-visible styles should include
 assert(html.include?('focusable="false"'), "decorative SVG icons should not be keyboard focusable")
 assert(html.include?("width: 22px;"), "link icons should be slightly larger")
 assert(html.include?("height: 22px;"), "link icons should be slightly larger")
+assert(html.include?('href="https://www.linkedin.com/in/almont/"'), "LinkedIn link should point to the canonical profile URL")
+assert(!html.include?("andreluizmonteiro"), "old LinkedIn profile URL should not be used")
+assert(html.include?('href="https://github.com/almont"'), "GitHub link should point to the profile URL")
+assert(!html.include?("github.com/almont?tab=repositories"), "GitHub link should not include repository tab parameters")
 
 assert(File.exist?(File.join(ROOT, "profile-avatar.jpg")), "profile-avatar.jpg is required")
 assert(File.exist?(File.join(ROOT, "profile-social.jpg")), "profile-social.jpg is required")
