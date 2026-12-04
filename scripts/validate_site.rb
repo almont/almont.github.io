@@ -33,9 +33,9 @@ expected_focus_items = {
 expected_meta_description = "Engineering leader with 20+ years in software, 10+ years leading teams, and deep focus on scalable platforms, reliability, and business outcomes."
 
 assert(size("index.html") < 50_000, "index.html should stay lightweight")
-assert(html.include?("#1e3a8a"), "professional dark blue accent should be used")
-assert(html.include?("#172554"), "strong dark blue accent should be used")
-["#0f766e", "#134e4a", "#d97706"].each do |retired_color|
+assert(html.include?("#14532d"), "dark green accent should be used")
+assert(html.include?("#052e16"), "strong dark green accent should be used")
+["#1e3a8a", "#172554", "#0f766e", "#134e4a", "#d97706"].each do |retired_color|
   assert(!html.include?(retired_color), "#{retired_color} should not be used in the professional palette")
 end
 assert(!html.include?("fonts.googleapis.com"), "Google Fonts CSS should not be loaded")
