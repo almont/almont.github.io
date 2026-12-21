@@ -77,14 +77,20 @@
         outline-offset: 4px;
       }
 
+      .call a:focus-visible {
+        outline-color: var(--white);
+      }
+
       .wrap {
         width: min(100% - 2 * var(--gutter), 1376px);
         margin-inline: auto;
       }
 
-      section,
       .site-header,
-      .site-footer {
+      .hero,
+      .band,
+      .focus,
+      #contact {
         border-bottom: var(--border);
       }
 
@@ -378,7 +384,6 @@
 
       /* Footer */
       .site-footer {
-        border-bottom: 0;
         font-family: var(--mono);
         font-size: 15px;
       }

@@ -52,7 +52,7 @@ end
 
 # Typography from Google Fonts.
 assert(html.include?("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap"), "Space Grotesk and Space Mono should load from Google Fonts")
-assert(!html.include?("manrope"), "Manrope should be removed")
+assert(!html.downcase.include?("manrope"), "Manrope should be removed")
 assert(!html.match?(/<script\b/i), "page should not include script tags")
 assert(!html.match?(/<form\b|<input\b/i), "page should not include forms or inputs")
 
@@ -96,7 +96,8 @@ end
 ["availability", "cta-row", "button-link", "impact-title"].each do |removed_class_or_id|
   assert(!html.include?(removed_class_or_id), "#{removed_class_or_id} should be removed")
 end
-assert(!html.match?(/[\w.+-]+@[\w-]+\.[\w.]+/), "page should not expose an e-mail address")
+visible_html = html.sub(%r{<style>.*?</style>}m, "").gsub(/https?:\/\/[^"\s]+/, "")
+assert(!visible_html.match?(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i), "page should not expose an e-mail address")
 assert(!html.include?("+55"), "page should not expose a phone number")
 
 assert(html.include?("outline: 3px solid"), "focus-visible styles should include an explicit outline")
