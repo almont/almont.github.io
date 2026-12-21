@@ -1,7 +1,7 @@
 {
   "short_name": "Andre Castro",
-  "name": "Andre Castro | Engineering Leader",
-  "description": "Engineering leader with 20+ years in software, 10+ years leading teams, and deep focus on scalable platforms, reliability, and business outcomes.",
+  "name": "Andre Castro | Engineering Manager",
+  "description": "Engineering manager and product leader. 20+ years in software, 10+ leading teams. Forward Deployed Engineering, platforms, outcomes.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -16,6 +16,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#1e3a8a",
-  "background_color": "#f4f5f7"
+  "theme_color": "#111111",
+  "background_color": "#ffffff"
 }
